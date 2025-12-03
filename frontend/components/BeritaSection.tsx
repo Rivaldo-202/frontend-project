@@ -1,0 +1,39 @@
+import React from 'react';
+
+const BeritaSection = () => {
+    const berita = [
+    {
+      title: "Juara 3 Kategori Campuran Antar-Kampus",
+      description: "Tim LBUT berhasil meraih prestasi pada turnamen antar kampus tahun ini",
+      image: "/images/juara.jpg"
+    },
+    {
+      title: "Latihan Intensif Menjelang UNTAR CUP",
+      description: "Para atlet lbut melakukan persiapan terbaik",
+      image: "/images/latihanintensif.jpg"
+    },
+  ] 
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <section className="py-16 bg-white">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 className="text-3xl font-bold mb-12 text-gray-800"></h2>
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {berita.map((item, index) => (
+        <div key={index} className="bg-gray-100 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition">
+          <img src={item.image} alt={item.title} className="w-full h-32 object-cover" />
+          <div className="p-4">
+            <h3 className="font-bold text-lg mb-2 text-gray-800">{item.title}</h3>
+            <p className="text-sm text-gray-600 mb-3">{item.description}</p>
+          </div>
+        </div>
+      ))}
+      </div>
+    </div>
+  </section>
+  </div>
+  );
+};
+
+export default BeritaSection;
