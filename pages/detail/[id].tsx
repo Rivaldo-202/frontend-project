@@ -40,13 +40,12 @@ export default function DetailActivity() {
           .slice(0, 3)
       );
     } catch (error) {
-      console.error('Error fetching activity:', error);
+      console.error("Error fetching:", error);
     } finally {
       setLoading(false);
     }
   };
 
-  // 🔹 Loading State
   if (loading) {
     return (
       <div className="container py-5 text-center">
@@ -58,166 +57,133 @@ export default function DetailActivity() {
 
   if (!id) return null;
 
-  const containerStyle = "max-w-6xl mx-auto px-6 py-10";
-  const titleStyle = "text-4xl font-extrabold mb-6";
-  const paragraphStyle = "text-lg leading-relaxed mb-4";
-  const imageStyle = "w-full h-72 object-cover rounded-lg shadow";
+  // ======================================================================
+  // UNTAR CUP
+  // ======================================================================
+  if (id === "1") {
+    return (
+      <div className="container py-5">
+        <h1 className="display-5 fw-bold mb-4">UNTAR CUP</h1>
 
-  // =====================
-  // 1. UNTAR CUP (ID = 1)
-  // =====================
- if (id === "1") {
-  return (
-    <div className="max-w-6xl mx-auto px-6 py-10">
-      <h1 className="text-4xl font-extrabold mb-8">UNTAR CUP</h1>
+        <div className="row g-4 align-items-start">
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+          <div className="col-md-4">
+            <img src="/images/untar-cup-1.jpg" className="img-fluid rounded shadow mb-3" />
+          </div>
 
-        {/* GAMBAR */}
-        <div className="flex flex-col gap-6">
-          <img
-            src="/images/untar-cup-1.jpg"
-            className="max-w-xs h-56 object-cover rounded-lg shadow"
-          />
-          <img
-            src="/images/untar-cup-2.jpg"
-            className="max-w-xs h-56 object-cover rounded-lg shadow"
-          />
+          <div className="col-md-8">
+            <p className="lead">
+              Untar Cup adalah ajang kejuaraan bulu tangkis internal yang
+              diselenggarakan oleh UKM Liga Bulu Tangkis Universitas Tarumanagara.
+            </p>
+
+            <p>
+              Event ini dibagi menjadi beberapa kategori seperti tunggal putra,
+              tunggal putri, ganda putra, ganda putri, dan campuran.
+            </p>
+
+            <p>
+              Selain pertandingan, acara ini juga mempererat kebersamaan antar anggota
+              dan menciptakan suasana kompetitif yang seru.
+            </p>
+
+            <p>
+              Secara keseluruhan, Untar Cup adalah bentuk semangat olahraga dan
+              persahabatan di Universitas Tarumanagara.
+            </p>
+
+            <Link href="/kegiatan" className="btn btn-dark mt-3">
+              Kembali ke Kegiatan
+            </Link>
+          </div>
+
         </div>
-
-        <div>
-          <p className="text-lg leading-relaxed mb-4">
-            Untar Cup adalah sebuah ajang kejuaraan bulu tangkis internal yang
-            diselenggarakan oleh UKM Liga Bulu Tangkis Universitas Tarumanagara.
-            Event ini menjadi wadah bagi mahasiswa Untar untuk menunjukkan
-            kemampuan, sportivitas, dan semangat kompetisi dalam suasana yang
-            seru dan meriah.
-          </p>
-
-          <p className="text-lg leading-relaxed mb-4">
-            Turnamen ini biasanya dibagi ke dalam beberapa kategori seperti
-            tunggal putra, tunggal putri, ganda putra, ganda putri, dan ganda
-            campuran. Peserta bertanding mulai dari babak penyisihan hingga
-            babak final.
-          </p>
-
-          <p className="text-lg leading-relaxed mb-4">
-            Selain pertandingan, Untar Cup menjadi ajang kebersamaan antar
-            anggota UKM dan mahasiswa Untar. Suasana kompetitif sering
-            dibarengi dukungan teman-teman sehingga kegiatan semakin seru.
-          </p>
-
-          <p className="text-lg leading-relaxed">
-            Secara keseluruhan, Untar Cup adalah bentuk nyata semangat olahraga,
-            persahabatan, dan kebanggaan sebagai bagian dari keluarga besar
-            Universitas Tarumanagara.
-          </p>
-        </div>
-
-        <Link href="/kegiatan">
-          <button className="mt-6 px-5 py-2 text-black rounded-lg">
-            Kembali ke Kegiatan
-          </button>
-        </Link>
       </div>
-    </div>
-  );
-}
-  // ============================
-  // 2. GOES TO SCHOOL (ID = 2)
-  // ============================
+    );
+  }
+
+  // ======================================================================
+  // GOES TO SCHOOL
+  // ======================================================================
   if (id === "2") {
     return (
-      <div className="flex flex-col gap-6">
-        <h1 className="text-4xl font-bold mb-6">Goes To School</h1>
+      <div className="container py-5">
+        <h1 className="display-5 fw-bold mb-4">Goes To School</h1>
 
-          <img
-            src="/images/GTS1.jpg"
-            className="max-w-xs h-56 object-cover rounded-lg shadow"
-          />
-          <img
-            src="/images/GTS2.jpg"
-            className="max-w-xs h-56 object-cover rounded-lg shadow"
-          />
-
-        <p className="text-lg leading-relaxed">
+        <img
+          src="/images/GTS1.jpg"
+          className="img-fluid rounded shadow mb-4"
+        />
+        <p className="mt-4">
           Program Goes To School adalah kegiatan penyuluhan dan mini-turnamen 
-          yang diadakan untuk sekolah-sekolah sebagai bentuk kontribusi UKM LBUT 
-          dalam memperkenalkan bulu tangkis dan membangun relasi.
+          yang diadakan untuk sekolah-sekolah sebagai kontribusi UKM LBUT dalam 
+          memperkenalkan olahraga bulu tangkis.
         </p>
 
-        <Link href="/kegiatan">
-          <button className="mt-6 px-5 py-2 text-black rounded-lg">
-            Kembali ke Kegiatan
-          </button>
+        <Link href="/kegiatan" className="btn btn-dark mt-3">
+          Kembali ke Kegiatan
         </Link>
       </div>
     );
   }
 
-  // ===============================
-  // 3. LATIHAN MINGGUAN (ID = 3)
-  // ===============================
+  // ======================================================================
+  // LATIHAN MINGGUAN
+  // ======================================================================
   if (id === "3") {
     return (
-      <div className="p-10 max-w-5xl mx-auto">
-        <h1 className="text-4xl font-bold mb-6">Latihan Mingguan</h1>
+      <div className="container py-5">
+        <h1 className="display-5 fw-bold mb-4">Latihan Mingguan</h1>
 
         <img
           src="/images/latihanmingguan.jpg"
-          className="w-full rounded-lg shadow mb-6"
-          alt="Latihan Mingguan"
+          className="img-fluid rounded shadow mb-4"
         />
 
-        <p className="text-lg leading-relaxed">
-          Latihan rutin UKM LBUT dilaksanakan setiap Rabu & Sabtu di GOR Kampus 1 
-          dengan tujuan meningkatkan skill anggota dan mempererat kebersamaan.
+        <p className="lead">
+          Latihan rutin UKM LBUT dilaksanakan setiap Rabu & Sabtu di GOR Kampus 1
+          untuk meningkatkan skill anggota dan mempererat kebersamaan.
         </p>
 
-        <Link href="/kegiatan">
-          <button className="mt-6 px-5 py-2 text-black rounded-lg">
-            Kembali ke Kegiatan
-          </button>
+        <Link href="/kegiatan" className="btn btn-dark mt-3">
+          Kembali ke Kegiatan
         </Link>
       </div>
     );
   }
 
-  // =====================
-  // 4. SPARING (ID = 4)
-  // =====================
+  // ======================================================================
+  // SPARING
+  // ======================================================================
   if (id === "4") {
     return (
-      <div className="p-10 max-w-5xl mx-auto">
-        <h1 className="text-4xl font-bold mb-6">Sparing</h1>
+      <div className="container py-5">
+        <h1 className="display-5 fw-bold mb-4">Sparing</h1>
 
         <img
           src="/images/sparing.jpg"
-          className="w-full rounded-lg shadow mb-6"
-          alt="Sparing"
+          className="img-fluid rounded shadow mb-4"
         />
 
-        <p className="text-lg leading-relaxed">
-          Sparing diadakan secara berkala sebagai ajang uji kemampuan anggota 
-          dengan tim luar maupun internal. Kegiatan ini bertujuan melatih mental 
-          bertanding dan meningkatkan pengalaman kompetitif.
+        <p className="lead">
+          Sparing diadakan secara berkala sebagai ajang uji kemampuan anggota
+          dengan tim luar maupun internal. Kegiatan ini melatih mental dan meningkatkan
+          pengalaman bertanding.
         </p>
 
-        <Link href="/kegiatan">
-          <button className="mt-6 px-5 py-2 text-black rounded-lg">
-            Kembali ke Kegiatan
-          </button>
+        <Link href="/kegiatan" className="btn btn-dark mt-3">
+          Kembali ke Kegiatan
         </Link>
       </div>
     );
   }
 
-  // 🔹 Jika data tidak ditemukan
+  
   if (!activity) {
     return (
       <div className="container py-5 text-center">
         <h3>Kegiatan tidak ditemukan</h3>
-        <Link href="/activities" className="btn btn-primary mt-3">
+        <Link href="/kegiatan" className="btn btn-primary mt-3">
           Kembali ke Kegiatan
         </Link>
       </div>
@@ -225,17 +191,12 @@ export default function DetailActivity() {
   }
 
   return (
-    <div className="container py-4">
+    <div className="container py-5">
 
-      {/* Back Button */}
-      <button
-        onClick={() => router.back()}
-        className="btn btn-link text-decoration-none mb-3 p-0"
-      >
+      <button onClick={() => router.back()} className="btn btn-link p-0 mb-3">
         ← Kembali
       </button>
 
-      {/* Header Activity */}
       <div className="card shadow-sm mb-4">
         <img
           src={activity.image}
@@ -243,14 +204,14 @@ export default function DetailActivity() {
           alt={activity.title}
           style={{ maxHeight: "400px", objectFit: "cover" }}
         />
+
         <div className="card-body">
-          <h2 className="card-title">{activity.title}</h2>
-          <p className="card-text">{activity.description}</p>
+          <h2 className="fw-bold">{activity.title}</h2>
+          <p className="text-muted">{activity.description}</p>
           <p>{activity.content}</p>
         </div>
       </div>
 
-      {/* Informasi Tambahan */}
       <div className="card mb-4">
         <div className="card-header fw-bold">Informasi Tambahan</div>
         <div className="card-body">
@@ -262,8 +223,8 @@ export default function DetailActivity() {
         </div>
       </div>
 
-      {/* Related Activities */}
       <h4 className="fw-bold mb-3">Kegiatan Lainnya</h4>
+
       <div className="row">
         {relatedActivities.map(item => (
           <div className="col-md-4 mb-3" key={item._id}>
@@ -272,13 +233,12 @@ export default function DetailActivity() {
                 src={item.image}
                 className="card-img-top"
                 style={{ height: "180px", objectFit: "cover" }}
-                alt={item.title}
               />
+
               <div className="card-body">
                 <h5 className="card-title">{item.title}</h5>
-                <p className="card-text text-muted small">
-                  {item.description}
-                </p>
+                <p className="text-muted small">{item.description}</p>
+
                 <Link
                   href={`/activities/${item._id}`}
                   className="btn btn-primary btn-sm"
@@ -291,7 +251,6 @@ export default function DetailActivity() {
         ))}
       </div>
 
-      {/* CTA Join */}
       <div className="card bg-primary text-white mt-5 p-4 text-center">
         <h4 className="fw-bold">Tertarik Bergabung?</h4>
         <p>Daftar sekarang dan jadilah bagian dari UKM LBUT!</p>
@@ -299,6 +258,7 @@ export default function DetailActivity() {
           Daftar Sekarang
         </Link>
       </div>
+
     </div>
   );
 }
