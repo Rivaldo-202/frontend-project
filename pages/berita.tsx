@@ -133,7 +133,7 @@ export default function Berita() {
               ))}
             </div>
 
-            {/* Sidebar - Berita Terbaru */}
+            {/* Sidebar */}
             <div className="col-lg-4">
               <div 
                 className="p-4 mb-4" 
@@ -142,20 +142,7 @@ export default function Berita() {
                   border: '2px solid black'
                 }}
               >
-                <h4 className="fw-bold mb-4">Berita Terbaru</h4>
-                <ul className="list-unstyled">
-                  {news.slice(0, 3).map((item) => (
-                    <li key={item._id} className="mb-3">
-                      <Link 
-                        href={`/berita-detail/${item._id}`}
-                        className="text-decoration-none text-dark fw-bold"
-                        style={{ fontSize: '0.95rem' }}
-                      >
-                        • {item.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+
 
                 <h5 className="fw-bold mt-5 mb-3">Ikuti Kami:</h5>
                 <p className="mb-2" style={{ fontSize: '0.95rem' }}>@lbutarumanagara</p>
